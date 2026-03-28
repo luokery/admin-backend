@@ -21,7 +21,7 @@ public class PageVO<T> {
 	@Schema(description = "当前页码(范围1-n)", example = "1", defaultValue = "1")
 	@NotNull(groups = {QueryGroup.class, QueryPageGroup.class}, message = "页面号不能为空")
 	@Min(value = 1, groups = {QueryGroup.class, QueryPageGroup.class}, message = "页面号不能:最小不能小于1")
-	private int pageNumber = 0;
+	private int page = 0;
 	
 	/**
 	 * 页大小
@@ -33,7 +33,7 @@ public class PageVO<T> {
 	private int pageSize = 0;
 
     @Schema(description = "总记录数", example = "100")
-    private long totalElements;
+    private long total;
 
     @Schema(description = "总页数", example = "10")
     private int totalPages;

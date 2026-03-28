@@ -215,7 +215,7 @@ public class ProjectService {
         // 转换为 DTO
         List<ProjectResponseDTO> dataList = projectMapper.toResponseDTOList(projects);
 //        query.result(dataList, queryParamDTO, query.getPageNumber(), query.getPageSize(), total);
-        return PageDTO.of(dataList, queryParamDTO, queryDTO.getPageNumber(), queryDTO.getPageSize(), total);
+        return PageDTO.of(dataList, queryParamDTO, queryDTO.getPage(), queryDTO.getPageSize(), total);
     }
     
     /**

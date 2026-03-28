@@ -13,13 +13,13 @@ import lombok.Data;
 public class PageDTO<T, E> {
 
     @Schema(description = "当前页码（从0开始）", example = "0")
-    private int pageNumber;
+    private int page;
 
     @Schema(description = "每页大小", example = "10")
     private int pageSize;
 
     @Schema(description = "总记录数", example = "100")
-    private long totalElements;
+    private long total;
 
     @Schema(description = "总页数", example = "10")
     private int totalPages;
@@ -42,9 +42,9 @@ public class PageDTO<T, E> {
     @Schema(description = "数据列表")
     private List<T> dataList;
     
-    public static <T, E> PageDTO<T, E> of(List<T> dataList, E dataParam, int pageNumber, int pageSize, long totalElements) {
+    public static <T, E> PageDTO<T, E> of(List<T> dataList, E dataParam, int page, int pageSize, long total) {
         PageDTO<T, E> pageDTO = new PageDTO<>();
-        pageDTO.result(dataList, dataParam, pageNumber, pageSize, totalElements);
+        pageDTO.result(dataList, dataParam, page, pageSize, total);
         return pageDTO;
     }
     
@@ -52,29 +52,29 @@ public class PageDTO<T, E> {
      * 获取OFFSET值（用于分页查询）
      */
     public int getOffset() {
-        return pageNumber * pageSize;
+        return page * pageSize;
     }
     
     /**
      * 验证分页参数是否有效
      */
     public boolean isValidPagination() {
-        return pageNumber >= 0 && pageSize > 0 && pageSize <= 100;
+        return page >= 0 && pageSize > 0 && pageSize <= 100;
     }
 
-	public void result(List<T> dataList, E queryParamDTO, int pageNumber, int pageSize, long total) {
+	public void result(List<T> dataList, E queryParamDTO, int page, int pageSize, long total) {
 		this.setDataList(dataList);
 		this.setDataParam(queryParamDTO);
-		this.setPageNumber(pageNumber);
+		this.setPage(page);
 		this.setPageSize(pageSize);
-		this.setTotalElements(total);
+		this.setTotal(total);
 		
-        int totalPages = pageSize > 0 ? (int) Math.ceil((double) totalElements / pageSize) : 0;
+        int totalPages = pageSize > 0 ? (int) Math.ceil((double) total / pageSize) : 0;
         this.setTotalPages(totalPages);
         
-        this.setFirst(pageNumber == 0);
-        this.setLast(pageNumber >= totalPages - 1 || totalPages == 0);
-        this.setHasNext(pageNumber < totalPages - 1);
-        this.setHasPrevious(pageNumber > 0);
+        this.setFirst(page == 0);
+        this.setLast(page >= totalPages - 1 || totalPages == 0);
+        this.setHasNext(page < totalPages - 1);
+        this.setHasPrevious(page > 0);
 	}
 }

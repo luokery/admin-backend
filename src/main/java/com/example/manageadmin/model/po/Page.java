@@ -9,7 +9,7 @@ public class Page {
 	 * 页面号
 	 * 查询的页号
 	 */
-	private int pageNumber = 0;
+	private int page = 0;
 	
 	/**
 	 * 每页大小
@@ -19,7 +19,7 @@ public class Page {
 	/**
 	 * 总记录数
 	 */
-	private long totalElements = 0;
+	private long total = 0;
 	
 	/**
 	 * 总页数
@@ -30,7 +30,7 @@ public class Page {
 	private int offset = 0;
 
 	public int getOffset() {
-		offset = (pageNumber - 1) * pageSize;
+		offset = (page - 1) * pageSize;
 		return offset;
 	}
 }
