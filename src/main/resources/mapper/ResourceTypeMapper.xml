@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.manageadmin.mapper.mybatis.ResourceTypeMapper">
+    
+    <resultMap id="BaseResultMap" type="com.example.manageadmin.model.po.ResourceType">
+        <id column="resource_type_no" property="resourceTypeNo"/>
+        <result column="resource_type_name" property="resourceTypeName"/>
+        <result column="resource_type_code" property="resourceTypeCode"/>
+        <result column="sort" property="sort"/>
+        <result column="version" property="version"/>
+        <result column="delete_id" property="deleteId"/>
+        <result column="crt_user" property="crtUser"/>
+        <result column="crt_time" property="crtTime"/>
+        <result column="lst_upd_time" property="lstUpdTime"/>
+    </resultMap>
+    
+    <sql id="Base_Column_List">
+        resource_type_no, resource_type_name, resource_type_code, sort, version, delete_id, crt_user, crt_time, lst_upd_time
+    </sql>
+    
+    <insert id="insert" parameterType="com.example.manageadmin.model.po.ResourceType">
+        INSERT INTO tbl_resource_type (
+            resource_type_no, resource_type_name, resource_type_code, sort, version, delete_id, crt_user, crt_time, lst_upd_time
+        ) VALUES (
+            #{resourceTypeNo}, #{resourceTypeName}, #{resourceTypeCode}, #{sort}, 1, '0', #{crtUser}, CURRENT_DATE, CURRENT_DATE
+        )
+    </insert>
+    
+    <update id="update" parameterType="com.example.manageadmin.model.po.ResourceType">
+        UPDATE tbl_resource_type
+        <set>
+            <if test="resourceTypeName != null">resource_type_name = #{resourceTypeName},</if>
+            <if test="resourceTypeCode != null">resource_type_code = #{resourceTypeCode},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            lst_upd_time = CURRENT_DATE,
+            version = version + 1
+        </set>
+        WHERE resource_type_no = #{resourceTypeNo} AND delete_id = '0'
+    </update>
+    
+    <update id="deleteById">
+        UPDATE tbl_resource_type 
+        SET delete_id = #{resourceTypeNo}, lst_upd_time = CURRENT_DATE 
+        WHERE resource_type_no = #{resourceTypeNo} AND delete_id = '0'
+    </update>
+    
+    <select id="findById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM tbl_resource_type
+        WHERE resource_type_no = #{resourceTypeNo} AND delete_id = '0'
+    </select>
+    
+    <select id="findByCode" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM tbl_resource_type
+        WHERE resource_type_code = #{resourceTypeCode} AND delete_id = '0'
+    </select>
+    
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM tbl_resource_type
+        WHERE delete_id = '0'
+        ORDER BY sort, resource_type_no
+    </select>
+    
+    <select id="existsById" resultType="boolean">
+        SELECT COUNT(1) > 0 FROM tbl_resource_type 
+        WHERE resource_type_no = #{resourceTypeNo} AND delete_id = '0'
+    </select>
+    
+    <select id="existsByCode" resultType="boolean">
+        SELECT COUNT(1) > 0 FROM tbl_resource_type 
+        WHERE resource_type_code = #{resourceTypeCode} AND delete_id = '0'
+    </select>
+    
+</mapper>

@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.manageadmin.mapper.mybatis.ResourceMapper">
+    
+    <resultMap id="BaseResultMap" type="com.example.manageadmin.model.po.Resource">
+        <id column="resource_no" property="resourceNo"/>
+        <result column="resource_type_no" property="resourceTypeNo"/>
+        <result column="resource_name" property="resourceName"/>
+        <result column="resource_code" property="resourceCode"/>
+        <result column="resource_parent_no" property="resourceParentNo"/>
+        <result column="resource_path" property="resourcePath"/>
+        <result column="icon" property="icon"/>
+        <result column="sort" property="sort"/>
+        <result column="version" property="version"/>
+        <result column="delete_id" property="deleteId"/>
+        <result column="crt_user" property="crtUser"/>
+        <result column="crt_time" property="crtTime"/>
+        <result column="lst_upd_time" property="lstUpdTime"/>
+        <result column="perms" property="perms"/>
+        <result column="visible" property="visible"/>
+        <result column="status" property="status"/>
+    </resultMap>
+    
+    <resultMap id="TreeVOResultMap" type="com.example.manageadmin.model.vo.resource.ResourceTreeVO">
+        <id column="resource_no" property="resourceNo"/>
+        <result column="resource_type_no" property="resourceTypeNo"/>
+        <result column="resource_type_name" property="resourceTypeName"/>
+        <result column="resource_name" property="resourceName"/>
+        <result column="resource_code" property="resourceCode"/>
+        <result column="resource_parent_no" property="resourceParentNo"/>
+        <result column="resource_path" property="resourcePath"/>
+        <result column="icon" property="icon"/>
+        <result column="sort" property="sort"/>
+        <result column="perms" property="perms"/>
+        <result column="visible" property="visible"/>
+        <result column="status" property="status"/>
+        <result column="crt_time" property="crtTime"/>
+        <result column="lst_upd_time" property="lstUpdTime"/>
+    </resultMap>
+    
+    <resultMap id="VOResultMap" type="com.example.manageadmin.model.vo.resource.ResourceVO">
+        <id column="resource_no" property="resourceNo"/>
+        <result column="resource_type_no" property="resourceTypeNo"/>
+        <result column="resource_type_name" property="resourceTypeName"/>
+        <result column="resource_name" property="resourceName"/>
+        <result column="resource_code" property="resourceCode"/>
+        <result column="resource_parent_no" property="resourceParentNo"/>
+        <result column="parent_resource_name" property="parentResourceName"/>
+        <result column="resource_path" property="resourcePath"/>
+        <result column="icon" property="icon"/>
+        <result column="sort" property="sort"/>
+        <result column="perms" property="perms"/>
+        <result column="visible" property="visible"/>
+        <result column="status" property="status"/>
+        <result column="crt_time" property="crtTime"/>
+        <result column="lst_upd_time" property="lstUpdTime"/>
+    </resultMap>
+    
+    <sql id="Base_Column_List">
+        resource_no, resource_type_no, resource_name, resource_code, resource_parent_no, 
+        resource_path, icon, sort, version, delete_id, crt_user, crt_time, lst_upd_time, 
+        perms, visible, status
+    </sql>
+    
+    <insert id="insert" parameterType="com.example.manageadmin.model.po.Resource">
+        INSERT INTO tbl_resource (
+            resource_no, resource_type_no, resource_name, resource_code, resource_parent_no,
+            resource_path, icon, sort, version, delete_id, crt_user, crt_time, lst_upd_time,
+            perms, visible, status
+        ) VALUES (
+            #{resourceNo}, #{resourceTypeNo}, #{resourceName}, #{resourceCode}, #{resourceParentNo},
+            #{resourcePath}, #{icon}, #{sort}, 1, '0', #{crtUser}, CURRENT_DATE, CURRENT_DATE,
+            #{perms}, #{visible}, #{status}
+        )
+    </insert>
+    
+    <update id="update" parameterType="com.example.manageadmin.model.po.Resource">
+        UPDATE tbl_resource
+        <set>
+            <if test="resourceTypeNo != null">resource_type_no = #{resourceTypeNo},</if>
+            <if test="resourceName != null">resource_name = #{resourceName},</if>
+            <if test="resourceCode != null">resource_code = #{resourceCode},</if>
+            <if test="resourceParentNo != null">resource_parent_no = #{resourceParentNo},</if>
+            <if test="resourcePath != null">resource_path = #{resourcePath},</if>
+            <if test="icon != null">icon = #{icon},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="perms != null">perms = #{perms},</if>
+            <if test="visible != null">visible = #{visible},</if>
+            <if test="status != null">status = #{status},</if>
+            lst_upd_time = CURRENT_DATE,
+            version = version + 1
+        </set>
+        WHERE resource_no = #{resourceNo} AND delete_id = '0'
+    </update>
+    
+    <update id="deleteById">
+        UPDATE tbl_resource 
+        SET delete_id = #{resourceNo}, lst_upd_time = CURRENT_DATE 
+        WHERE resource_no = #{resourceNo} AND delete_id = '0'
+    </update>
+    
+    <select id="findById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM tbl_resource
+        WHERE resource_no = #{resourceNo} AND delete_id = '0'
+    </select>
+    
+    <select id="findByCode" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM tbl_resource
+        WHERE resource_code = #{resourceCode} AND delete_id = '0'
+    </select>
+    
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM tbl_resource
+        WHERE delete_id = '0'
+        ORDER BY sort, resource_no
+    </select>
+    
+    <select id="findByCondition" resultMap="BaseResultMap" parameterType="com.example.manageadmin.model.vo.resource.ResourceQueryVO">
+        SELECT <include refid="Base_Column_List"/>
+        FROM tbl_resource
+        <where>
+            delete_id = '0'
+            <if test="resourceName != null and resourceName != ''">
+                AND resource_name LIKE CONCAT('%', #{resourceName}, '%')
+            </if>
+            <if test="resourceTypeNo != null and resourceTypeNo != ''">
+                AND resource_type_no = #{resourceTypeNo}
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+            <if test="visible != null">
+                AND visible = #{visible}
+            </if>
+            <if test="resourceParentNo != null and resourceParentNo != ''">
+                AND resource_parent_no = #{resourceParentNo}
+            </if>
+        </where>
+        ORDER BY sort, resource_no
+    </select>
+    
+    <select id="findByParentNo" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM tbl_resource
+        WHERE resource_parent_no = #{resourceParentNo} AND delete_id = '0'
+        ORDER BY sort, resource_no
+    </select>
+    
+    <select id="findAllWithTypeName" resultMap="TreeVOResultMap">
+        SELECT r.resource_no, r.resource_type_no, rt.resource_type_name, r.resource_name, 
+               r.resource_code, r.resource_parent_no, r.resource_path, r.icon, r.sort,
+               r.perms, r.visible, r.status, r.crt_time, r.lst_upd_time
+        FROM tbl_resource r
+        LEFT JOIN tbl_resource_type rt ON r.resource_type_no = rt.resource_type_no
+        WHERE r.delete_id = '0'
+        ORDER BY r.sort, r.resource_no
+    </select>
+    
+    <select id="findVOByCondition" resultMap="VOResultMap" parameterType="com.example.manageadmin.model.vo.resource.ResourceQueryVO">
+        SELECT r.resource_no, r.resource_type_no, rt.resource_type_name, r.resource_name, 
+               r.resource_code, r.resource_parent_no, rp.resource_name as parent_resource_name,
+               r.resource_path, r.icon, r.sort, r.perms, r.visible, r.status, 
+               r.crt_time, r.lst_upd_time
+        FROM tbl_resource r
+        LEFT JOIN tbl_resource_type rt ON r.resource_type_no = rt.resource_type_no
+        LEFT JOIN tbl_resource rp ON r.resource_parent_no = rp.resource_no
+        <where>
+            r.delete_id = '0'
+            <if test="resourceName != null and resourceName != ''">
+                AND r.resource_name LIKE CONCAT('%', #{resourceName}, '%')
+            </if>
+            <if test="resourceTypeNo != null and resourceTypeNo != ''">
+                AND r.resource_type_no = #{resourceTypeNo}
+            </if>
+            <if test="status != null">
+                AND r.status = #{status}
+            </if>
+            <if test="visible != null">
+                AND r.visible = #{visible}
+            </if>
+            <if test="resourceParentNo != null and resourceParentNo != ''">
+                AND r.resource_parent_no = #{resourceParentNo}
+            </if>
+        </where>
+        ORDER BY r.sort, r.resource_no
+    </select>
+    
+    <select id="existsById" resultType="boolean">
+        SELECT COUNT(1) > 0 FROM tbl_resource 
+        WHERE resource_no = #{resourceNo} AND delete_id = '0'
+    </select>
+    
+    <select id="existsByCode" resultType="boolean">
+        SELECT COUNT(1) > 0 FROM tbl_resource 
+        WHERE resource_code = #{resourceCode} AND delete_id = '0'
+    </select>
+    
+    <select id="hasChildren" resultType="boolean">
+        SELECT COUNT(1) > 0 FROM tbl_resource 
+        WHERE resource_parent_no = #{resourceNo} AND delete_id = '0'
+    </select>
+    
+    <select id="count" resultType="long">
+        SELECT COUNT(1) FROM tbl_resource WHERE delete_id = '0'
+    </select>
+    
+    <select id="countByStatus" resultType="long">
+        SELECT COUNT(1) FROM tbl_resource 
+        WHERE delete_id = '0' AND status = #{status}
+    </select>
+    
+</mapper>
